@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package course;
+
+option go_package = "github.com/yodsoft/code-sample/backend/course";
+
+import "google/protobuf/timestamp.proto";
+
+// gRPC service definition
+service CourseService {
+  rpc GetLesson(GetLessonRequest) returns (GetLessonResponse);
+  rpc UpsertLesson(UpsertLessonRequest) returns (UpsertLessonResponse);
+}
+
+// Lesson represents a course lesson entity
+//@drift
+message Lesson {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+}
+
+// GetLessonRequest is the request to retrieve a lesson by ID
+message GetLessonRequest {
+  string lesson_id = 1;
+}
+
+// GetLessonResponse returns the lesson data
+message GetLessonResponse {
+  Lesson lesson = 1;
+}
+
+// UpsertLessonRequest creates or updates a lesson
+message UpsertLessonRequest {
+  optional string id = 1; // If empty, creates a new lesson
+  string name = 2;
+  string description = 3;
+}
+
+// UpsertLessonResponse returns the upserted lesson
+message UpsertLessonResponse {
+  Lesson lesson = 1;
+}
